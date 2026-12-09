@@ -1,4 +1,4 @@
-const CACHE_NAME = "hesabdari-habib-pwa-v8";
+const CACHE_NAME = "hesabdari-habib-pwa-v9";
 const APP_SHELL = [
   "./",
   "./index.html",

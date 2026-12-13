@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
                 JSONObject o=a.getJSONObject(i); final String raw=o.optString("text");
                 LinearLayout card=new LinearLayout(this);card.setOrientation(1);card.setPadding(12,12,12,12);card.setBackgroundColor(0xFFFFFFFF);
                 TextView body=new TextView(this);body.setText(o.optString("sender")+"\n"+raw+"\n"+new SimpleDateFormat("yyyy/MM/dd HH:mm",Locale.US).format(new Date(o.optLong("receivedAt"))));body.setTextSize(14);body.setTextColor(0xFF173B61);card.addView(body);
-                Button send=new Button(this);send.setText("ارسال برای حسابداری حبیب");send.setOnClickListener(v->{Intent share=new Intent(Intent.ACTION_SEND);share.setType("text/plain");share.putExtra(Intent.EXTRA_TEXT,raw);startActivity(Intent.createChooser(share,"ارسال پیامک به حسابداری حبیب"));});card.addView(send);
+                Button send=new Button(this);send.setText("ارسال مستقیم به حسابداری حبیب");send.setOnClickListener(v->{try{String url="https://drhabib400-a11y.github.io/hesab-hara/?text="+android.net.Uri.encode(raw);Intent open=new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(url));startActivity(open);}catch(Exception e){Toast.makeText(this,"باز کردن حسابداری ممکن نشد؛ اتصال اینترنت را بررسی کنید.",Toast.LENGTH_LONG).show();}});card.addView(send);
                 Button copy=new Button(this);copy.setText("کپی متن پیامک");copy.setOnClickListener(v->{((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("bank sms",raw));Toast.makeText(this,"متن کپی شد",Toast.LENGTH_SHORT).show();});card.addView(copy);
                 list.addView(card); ViewSpace(card);
             }

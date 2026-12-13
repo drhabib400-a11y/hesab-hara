@@ -28,8 +28,8 @@ public class MainActivity extends Activity {
         setContentView(root); requestSms(); render();
     }
     void requestSms(){
-        if(checkSelfPermission(Manifest.permission.RECEIVE_SMS)!=PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.READ_SMS)!=PackageManager.PERMISSION_GRANTED)
-            requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS,Manifest.permission.READ_SMS},10);
+        if(checkSelfPermission(Manifest.permission.RECEIVE_SMS)!=PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS},10);
         else status.setText("دریافت پیامک فعال است.");
     }
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g); if(r==10){boolean ok=true;for(int x:g)ok &= x==PackageManager.PERMISSION_GRANTED;status.setText(ok?"دریافت پیامک فعال شد.":"مجوز پیامک داده نشد؛ دریافت خودکار کار نمی‌کند.");}}
